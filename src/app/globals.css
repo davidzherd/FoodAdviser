@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+/*
+ * FoodAdviser tokens — "inside the fridge": cool frosted shelves, ink-slate text,
+ * basil for what you have, tomato for what you still need, yolk for highlights.
+ * Dark is the fridge at night: deep slate shelves, the same basil and tomato, lit up.
+ * light-dark() picks the value from the page's color-scheme (see :root below).
+ */
+@theme {
+  --color-frost: light-dark(#eef3f1, #0d1416);
+  --color-frost-deep: light-dark(#e1eae6, #1a2528);
+  --color-shelf: light-dark(#cbd8d3, #2c3b3f);
+  /* Form field borders: 3:1 against the card in both themes (WCAG 1.4.11). */
+  --color-field-edge: light-dark(#7f948d, #62797d);
+  --color-card: light-dark(#ffffff, #172326);
+  --color-sheet: light-dark(#eef3f1, #10191b);
+  --color-ink: light-dark(#1b2a2f, #e4eeeb);
+  --color-ink-soft: light-dark(#4d5f64, #98acae);
+  --color-basil: light-dark(#2f7d5b, #4fb488);
+  --color-basil-deep: light-dark(#23604a, #8fd8b4);
+  --color-basil-pale: light-dark(#d3e9dd, #17392b);
+  --color-on-basil: light-dark(#ffffff, #06140d);
+  --color-tomato: light-dark(#e4572e, #f2754e);
+  --color-tomato-ink: light-dark(#b13d1b, #ff9c7d);
+  --color-tomato-pale: light-dark(#fbe3da, #3a1d14);
+  --color-yolk: light-dark(#f6c445, #f2c14a);
+  --color-on-yolk: #1b2a2f;
+  --color-shade: light-dark(#1b2a2f, #000000);
+
+  --font-display: var(--font-bricolage), var(--font-rubik), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-instrument), var(--font-rubik), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+/* Hebrew and Russian set everything in Rubik, which has both scripts. */
+:root:lang(he),
+:root:lang(ru) {
+  --font-display: var(--font-rubik), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-rubik), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* No data-theme = follow the device. Settings can pin light or dark. */
+:root {
+  color-scheme: light dark;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    @apply bg-frost;
+    /* Opening a drawer locks scrolling; keep the scrollbar's space so nothing shifts. */
+    scrollbar-gutter: stable;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-frost font-sans text-ink antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-basil;
+  }
+  ::selection {
+    @apply bg-yolk text-on-yolk;
+  }
+  /* The app draws its own clear button in search fields. */
+  input[type="search"]::-webkit-search-cancel-button {
+    appearance: none;
+  }
+}
+
+@layer utilities {
+  .pb-nav {
+    /* room for the mobile bottom nav + iOS home indicator */
+    padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+  }
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  /* A slim scrollbar in the app's colours, e.g. under the fridge's category chips. */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-shelf) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    height: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background: var(--color-shelf);
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
